@@ -33,7 +33,17 @@ class Config:
     APP_NAME = "PlacementAI"
 
     # SQLite file lives in instance/
-    SQLALCHEMY_DATABASE_URI = "sqlite:///" + os.path.join(BASE_DIR, "instance", "placement.db")
+    DATABASE_URL = os.environ.get("DATABASE_URL")
+    if DATABASE_URL:
+        SQLALCHEMY_DATABASE_URI = DATABASE_URL.replace(
+            "postgres://", "postgresql+psycopg://", 1
+        ).replace(
+            "postgresql://", "postgresql+psycopg://", 1
+        )
+    else:
+        SQLALCHEMY_DATABASE_URI = "sqlite:///" + os.path.join(
+            BASE_DIR, "instance", "placement.db"
+        )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
     # Separate database used only by the SQL Lab (never the application database)
